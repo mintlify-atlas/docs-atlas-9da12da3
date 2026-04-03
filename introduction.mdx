@@ -1,0 +1,60 @@
+---
+title: "Introduction"
+description: "kew is a terminal music player that searches your local library, builds playlists automatically, and plays audio with full-color covers, lyrics, and visualizations — entirely from the command line."
+---
+
+kew (/kjuː/) is a fast, privacy-respecting music player for the terminal. Type part of any song, album, or artist name and kew finds it in your library, builds a playlist, and starts playing — no accounts, no cloud, no algorithmic curation.
+
+## Key features
+
+- **Partial search** — match songs, albums, or artists by typing any part of their name
+- **Automatic playlists** — kew builds a playlist from the first directory or file that matches your search
+- **Gapless playback** — seamless transitions between tracks
+- **Full-color album art** — covers rendered in sixel-capable terminals via Chafa
+- **Lyrics** — timestamped display from `.lrc` files, Vorbis comments, or SYLT ID3 tags
+- **Visualizer** — built-in spectrum visualizer; optional Chroma ASCII visualizations
+- **Playlist editing** — add, remove, and reorder songs while playing
+- **Library browser** — explore your full library and enqueue files or folders
+- **Themes** — bundled themes plus colors derived from album covers
+- **Replay gain** — consistent playback volume across tracks
+- **MPRIS support** — integrates with media keys, notifications, and tools like `playerctl` on Linux
+- **Privacy** — no data collected; all playback is local and offline
+
+## Supported formats
+
+kew plays the following audio formats:
+
+| Format | Notes |
+|--------|-------|
+| MP3 | |
+| FLAC | |
+| AAC / M4A | Requires `faad2` (auto-detected at build time) |
+| Opus | |
+| OGG Vorbis | |
+| WebM | |
+| WAV | |
+| AIFF | |
+
+## Supported platforms
+
+- **Linux** — all major distributions; packages available in many distro repositories
+- **macOS** — install via Homebrew; media keys supported
+- **Android** — via Termux; see the [Android guide](/platforms/android)
+- **Windows** — via WSL (Windows Subsystem for Linux)
+
+## Active development
+
+<Note>
+  Development and issue tracking has moved to [Codeberg](https://codeberg.org/ravachol/kew). The GitHub repository mirrors the project. Open new issues and pull requests on Codeberg.
+</Note>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install kew using your package manager or build from source.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set your music path and start playing in under two minutes.
+  </Card>
+</CardGroup>

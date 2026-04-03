@@ -1,0 +1,151 @@
+---
+title: "Linux"
+description: "Install and configure kew on Linux, including distro-specific packages, MPRIS integration, Discord Rich Presence, and WSL setup."
+---
+
+## Package Manager Installation
+
+kew is packaged in many Linux distribution repositories. Check [Repology](https://repology.org/project/kew/versions) for the current packaging status across distros.
+
+If kew is available in your distro's repository, install it with your package manager. If it isn't listed or you want the latest version, follow the manual installation steps below.
+
+## Manual Installation
+
+### 1. Install Dependencies
+
+Select your distribution and run the corresponding command to install all required dependencies.
+
+<Tabs>
+  <Tab title="Debian/Ubuntu">
+    ```bash
+    sudo apt install -y pkg-config libfaad-dev libtag1-dev libfftw3-dev libopus-dev \
+      libopusfile-dev libvorbis-dev libogg-dev git gcc make libchafa-dev \
+      libglib2.0-dev libgdk-pixbuf-2.0-dev
+    ```
+  </Tab>
+  <Tab title="Arch Linux">
+    ```bash
+    sudo pacman -Syu --noconfirm --needed pkg-config faad2 taglib fftw git gcc make \
+      chafa glib2 opus opusfile libvorbis libogg
+    ```
+  </Tab>
+  <Tab title="Fedora">
+    ```bash
+    sudo dnf install -y pkg-config taglib-devel fftw-devel opus-devel opusfile-devel \
+      libvorbis-devel libogg-devel git gcc make chafa-devel libatomic gcc-c++ glib2-devel
+    ```
+
+    <Note>
+      `faad2` is optional and adds AAC/M4A support. Install it separately if needed:
+
+      ```bash
+      sudo dnf install faad2-devel faad2
+      ```
+    </Note>
+  </Tab>
+  <Tab title="OpenSUSE">
+    ```bash
+    sudo zypper install -y pkgconf taglib fftw3-devel opusfile-devel libvorbis-devel \
+      libogg-devel git chafa-devel gcc make glib2-devel faad2 faad2-devel gcc-c++ libtag-devel
+    ```
+  </Tab>
+  <Tab title="CentOS/RHEL">
+    ```bash
+    sudo dnf config-manager --set-enabled crb
+
+    sudo dnf install -y pkgconfig taglib taglib-devel fftw-devel opus-devel \
+      opusfile-devel libvorbis-devel libogg-devel git gcc make chafa-devel \
+      glib2-devel gcc-c++
+    ```
+
+    <Note>
+      `faad2` (for AAC/M4A support) requires the RPM Fusion Free repository. Enable it first, then install:
+
+      ```bash
+      sudo dnf install https://download1.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm
+      sudo dnf install faad2-devel
+      ```
+    </Note>
+  </Tab>
+  <Tab title="Void Linux">
+    ```bash
+    sudo xbps-install -y pkg-config faad2 taglib taglib-devel fftw-devel git gcc make \
+      chafa chafa-devel opus opusfile opusfile-devel libvorbis-devel libogg glib-devel
+    ```
+  </Tab>
+  <Tab title="Alpine Linux">
+    ```bash
+    sudo apk add pkgconfig faad2-dev taglib-dev fftw-dev opus-dev opusfile-dev \
+      libvorbis-dev libogg-dev git build-base chafa-dev glib-dev
+    ```
+  </Tab>
+</Tabs>
+
+### 2. Clone and Build
+
+After installing dependencies, clone the repository and build kew:
+
+```bash
+git clone https://codeberg.org/ravachol/kew.git
+cd kew
+make -j4
+sudo make install
+```
+
+<Tip>
+  `make -j4` runs the build with 4 parallel jobs. Increase this number on machines with more CPU cores for a faster build.
+</Tip>
+
+### Uninstalling
+
+To remove a manually installed kew:
+
+```bash
+sudo make uninstall
+```
+
+To also remove configuration files:
+
+```bash
+rm -rf ~/.config/kew/
+```
+
+## NixOS
+
+kew provides a `flake.nix` for NixOS users. You can install it directly from the flake:
+
+```nix
+# In your flake inputs
+inputs.kew.url = "git+https://codeberg.org/ravachol/kew";
+```
+
+## MPRIS Integration
+
+On Linux, kew integrates with the desktop via **D-Bus/MPRIS** automatically — no additional configuration is needed. This enables:
+
+- Media key support (play, pause, next, previous)
+- Now Playing info in desktop widgets and notification areas
+- Control from external tools that speak MPRIS (e.g., playerctl)
+
+<Note>
+  MPRIS is enabled at build time when D-Bus is detected. It is disabled automatically on macOS and Android.
+</Note>
+
+## Discord Rich Presence
+
+kew displays your currently playing track in Discord by default. To disable this, open `~/.config/kew/kewrc` and set:
+
+```ini
+discordRPCEnabled=0
+```
+
+## WSL (Windows Subsystem for Linux)
+
+kew can run under WSL using the Ubuntu installation instructions. Audio requires PulseAudio to be set up:
+
+- **Windows 11**: PulseAudio works out of the box via WSLg.
+- **Windows 10**: Manual PulseAudio setup is required. Follow the guide at [linuxuprising.com](https://www.linuxuprising.com/2021/03/how-to-get-sound-pulseaudio-to-work-on.html) to install PulseAudio as a Windows service.
+
+<Warning>
+  Without a working PulseAudio (or PipeWire) setup, kew will not produce audio output under WSL on Windows 10.
+</Warning>

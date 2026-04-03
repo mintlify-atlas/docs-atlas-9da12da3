@@ -1,0 +1,161 @@
+---
+title: "Commands"
+description: "Complete reference for all kew CLI commands, flags, and arguments."
+---
+
+kew builds a playlist automatically from whatever you pass on the command line — partial artist names, album titles, song titles, or directory paths all work. It searches your music library and starts playing the best match.
+
+<Note>
+  kew works best when your library is organized as **artist folder → album folder(s) → tracks**. Partial name matches work across all three levels.
+</Note>
+
+## Basic playback
+
+| Command | Description |
+|---|---|
+| `kew` | Open the library view to browse and choose what to play. |
+| `kew all` | Play all songs in your library (up to 50,000), shuffled. |
+| `kew albums` | Play all albums (up to 2,000) in random order, one after the other. |
+| `kew <search>` | Find and play the first directory or file matching your search terms. |
+
+**Examples**
+
+```bash
+# Open the library browser
+kew
+
+# Play everything, shuffled
+kew all
+
+# Play all albums in random order
+kew albums
+
+# Partial match — finds "The Cure Greatest Hits" if it's in your library
+kew cure great
+
+# Also matches "Moonlight Sonata" (and any album under a "beethoven" directory)
+kew beet
+```
+
+## Targeted search
+
+Use `dir` or `song` to disambiguate when a search term matches both files and directories.
+
+| Command | Description |
+|---|---|
+| `kew dir <name>` | Match only directories (albums/artists). |
+| `kew song <name>` | Match only individual files. |
+| `kew -e <name>` / `kew --exact <name>` | Require an exact (case-insensitive) name match. |
+
+```bash
+# Force a directory match when names collide
+kew dir "greatest hits"
+
+# Match only a song file, not a folder
+kew song "moonlight sonata"
+
+# Exact match for an album name
+kew --exact "OK Computer"
+kew -e "OK Computer"
+```
+
+## Multi-artist playback
+
+Separate artist names with `:` to combine multiple artists into one shuffled playlist.
+
+```bash
+kew artistA:artistB:artistC
+```
+
+kew searches for each name independently and merges the results. The combined playlist is always shuffled.
+
+## Direct path playback
+
+Play files or directories by their full path, regardless of where they are in your filesystem. The `play` command accepts multiple paths and combines them into a single temporary playlist.
+
+| Command | Description |
+|---|---|
+| `kew play <path>` | Play a file or directory at an absolute path. |
+| `kew play <path1> <path2> ...` | Play multiple paths in sequence. |
+
+```bash
+# Play a specific album directory
+kew play "/home/joe/Musik/Fridge - (2007) The Sun/"
+
+# Play a single file
+kew play "/home/joe/Musik/moonlight sonata.flac"
+
+# Combine multiple albums and individual songs
+kew play "/home/joe/Musik/Album A/" "/home/joe/Musik/Album B/" "/home/joe/Musik/song.flac"
+```
+
+## Playlists
+
+| Command | Description |
+|---|---|
+| `kew list <name>` | Load an M3U playlist file matching `<name>` from your library. |
+| `kew .` | Load your favorites playlist (`kew favorites.m3u`). |
+| `kew shuffle <name>` | Find a match for `<name>` and shuffle the resulting playlist. |
+
+```bash
+# Load a saved playlist by name
+kew list "road trip"
+
+# Play your favorites
+kew .
+
+# Shuffle an album
+kew shuffle "dark side of the moon"
+```
+
+<Tip>
+  `shuffle` must come before the search term. The playlist is shuffled before playback begins.
+</Tip>
+
+## Theme
+
+| Command | Description |
+|---|---|
+| `kew theme <themename>` | Set the active theme by name. |
+
+```bash
+kew theme midnight
+```
+
+Themes are stored in `~/.config/kew/themes` (Linux) or `~/Library/Preferences/kew/themes` (macOS). Press `t` inside the player to cycle through available themes interactively.
+
+## Configuration
+
+| Command | Description |
+|---|---|
+| `kew path <music-path>` | Set the path to your music library. |
+
+```bash
+kew path "/home/joe/Musik/"
+```
+
+This is the only command that modifies `kewrc`. On first run, kew will prompt you to set a path if none is configured.
+
+## Flags
+
+Flags can be combined with any search command.
+
+| Flag | Description |
+|---|---|
+| `--nocover` | Disable album art display. |
+| `--noui` | Hide the entire UI; run kew as a background audio player. |
+| `-q` / `--quitonstop` | Exit kew automatically when the playlist finishes. |
+| `-e` / `--exact` | Require an exact (case-insensitive) name match for the search. |
+| `--version` / `-v` | Print the kew version and exit. |
+| `--help` / `-h` / `-?` | Print usage help and exit. |
+
+```bash
+# Play an album and quit when it ends
+kew -q "dark side of the moon"
+
+# Run without any UI (useful in scripts or over SSH)
+kew --noui all
+
+# Show version
+kew --version
+```

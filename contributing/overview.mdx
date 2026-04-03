@@ -1,0 +1,71 @@
+---
+title: "Contributing"
+description: "How to report bugs, submit pull requests, and contribute to kew."
+---
+
+Thank you for your interest in contributing to kew. This guide covers everything you need to know to get started.
+
+## Goal of the project
+
+kew aims to provide a quick and easy way to listen to music with the absolute minimum of inconvenience. It is a small app, limited in scope — not imagined as a DJ tool or a full-featured music manager.
+
+<Note>
+  Keeping the codebase easy to manage and free of bloat is a core priority. Feature requests that add significant complexity may be declined on those grounds alone, even if they are otherwise well-implemented.
+</Note>
+
+## Reporting bugs
+
+Please report bugs directly on [Codeberg](https://codeberg.org/ravachol/kew) with as much relevant detail as possible.
+
+For crashes or stability issues, the audio file details are particularly useful — including the details of the previous and next file on the playlist. You can extract this information with `ffprobe`:
+
+```bash
+ffprobe -i AUDIO_FILE -show_streams -select_streams a:0 -v quiet -print_format json
+```
+
+Include the output for the problematic file and its neighbors in the playlist when filing the issue.
+
+## Submitting a pull request
+
+All pull requests should target the **develop** branch on Codeberg.
+
+<Steps>
+  <Step title="Contact maintainers before large changes">
+    If you are planning a significant change, email [kew-player@proton.me](mailto:kew-player@proton.me) before writing code. Large changes made without prior discussion risk being rejected entirely.
+  </Step>
+  <Step title="Keep commits small and focused">
+    Smaller commits are easier to review and less likely to introduce conflicts. Try to isolate each logical change into its own commit.
+  </Step>
+  <Step title="Reference the issue in your description">
+    If your PR addresses a bug in the issue tracker, include `Fixes #<issue-number>` in the PR description so it is linked automatically.
+  </Step>
+  <Step title="Open the pull request on Codeberg">
+    Submit your PR at [codeberg.org/ravachol/kew](https://codeberg.org/ravachol/kew) targeting the `develop` branch.
+  </Step>
+</Steps>
+
+## Issue assignment
+
+There is no formal process for assigning issues. Anyone is welcome to work on any open issue.
+
+<Info>
+  The intent is to encourage participation without burdening contributors with obligations. Life happens — no one should feel locked into completing an issue.
+</Info>
+
+To avoid duplicate work, communicate early on the issue thread if you are actively working on it. If a PR already exists for an issue, consider collaborating with that author rather than opening a competing one.
+
+## Code style
+
+kew uses a minimal commenting philosophy. Before adding a comment, ask whether the same clarity could be achieved by:
+
+- Renaming the function or variable to be more descriptive
+- Restructuring the code to make the intent obvious
+- Extracting a block into a named function
+
+If you used AI assistance to generate code, remove any comments that are not strictly necessary. All comments must be in English.
+
+The goal is self-documenting code — clear names and structure over inline explanation.
+
+## Getting help
+
+If you run into problems at any point, reach out by email at [kew-player@proton.me](mailto:kew-player@proton.me) or ask directly in the PR thread.

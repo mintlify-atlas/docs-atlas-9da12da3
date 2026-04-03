@@ -1,0 +1,180 @@
+---
+title: "Architecture"
+description: "Module structure and call hierarchy for the kew codebase."
+---
+
+kew is organized into a layered module structure with a strict unidirectional call hierarchy. Understanding this layout is essential before placing new code or reviewing a PR.
+
+## Call hierarchy
+
+Function calls only flow in one direction through the layers. For example, functions in `ops/` never call functions in `ui/` — there is no arrow pointing that way. When writing or reviewing code, verify that any new calls respect this constraint.
+
+The general flow from top to bottom is:
+
+```
+kew.c (entry point)
+  └── ui/         ← user interface and input
+        └── ops/  ← playback and playlist operations
+              └── sound/  ← audio engine
+              └── data/   ← persistent data structures
+              └── loader/ ← file loading and tag reading
+sys/    ← system integration (runs alongside, not in the chain)
+utils/  ← utilities (used by all layers)
+common/ ← shared app state (used by all layers)
+```
+
+<Note>
+  If you are unsure which module a new piece of code belongs in, ask in the PR or via email at [kew-player@proton.me](mailto:kew-player@proton.me).
+</Note>
+
+## Modules
+
+<AccordionGroup>
+  <Accordion title="src/common/ — shared application state">
+    Contains the global application state and shared types used across all other modules.
+
+    | File | Purpose |
+    |------|---------|
+    | `appstate.c` / `appstate.h` | Global app state structure and accessors |
+    | `common.c` / `common.h` | Shared constants, types, and utility definitions |
+    | `events.h` | Event type definitions |
+  </Accordion>
+
+  <Accordion title="src/ui/ — user interface">
+    All terminal UI components live here. This layer reads from `ops/` and `common/` but never calls down into `sound/` directly.
+
+    | File | Purpose |
+    |------|---------|
+    | `player_ui.c` | Main player view (now playing, album art, progress) |
+    | `playlist_ui.c` | Playlist view rendering |
+    | `search_ui.c` | Search interface |
+    | `queue_ui.c` | Queue view |
+    | `control_ui.c` | Playback control bar |
+    | `cli.c` | Command-line interface and argument parsing |
+    | `chroma.c` | Chroma ASCII visualization integration (runs Chroma in a thread) |
+    | `visuals.c` | Spectrum visualizer and visual effects |
+    | `settings.c` | Settings UI |
+    | `input.c` | Keyboard input handling |
+    | `common_ui.c` | Shared UI helpers |
+    | `termbox2_input.h` | Termbox2 input integration |
+  </Accordion>
+
+  <Accordion title="src/ops/ — operations layer">
+    Coordinates playback logic and playlist management. Sits between the UI and the lower-level `sound/` and `data/` layers.
+
+    | File | Purpose |
+    |------|---------|
+    | `playback_ops.c` | High-level playback commands (play, pause, skip) |
+    | `playback_clock.c` | Playback timing and progress tracking |
+    | `playback_system.c` | Playback system lifecycle management |
+    | `playback_state.c` | Playback state machine |
+    | `playlist_ops.c` | Playlist manipulation operations |
+    | `library_ops.c` | Music library scanning and indexing |
+    | `track_manager.c` | Track loading coordination and transitions |
+  </Accordion>
+
+  <Accordion title="src/sound/ — audio subsystem">
+    Low-level audio engine. Handles decoding, buffering, and output through miniaudio.
+
+    | File | Purpose |
+    |------|---------|
+    | `sound_facade.c` | Public facade for the audio subsystem |
+    | `sound.c` | Core audio initialization and device management |
+    | `m4a.c` | M4A/AAC decoding support |
+    | `audiobuffer.c` | Audio ring buffer implementation |
+    | `decoders.c` | Format decoder dispatch |
+    | `audio_file_info.c` | Audio file metadata and format detection |
+    | `playback.c` | Sample rendering and output callback |
+    | `volume.c` | Volume control and normalization |
+    | `audiotypes.h` | Shared audio type definitions |
+    | `webm.h` | WebM/Opus container support |
+  </Accordion>
+
+  <Accordion title="src/data/ — data layer">
+    Persistent data structures and on-disk representations.
+
+    | File | Purpose |
+    |------|---------|
+    | `theme.c` | Theme loading and color scheme management |
+    | `directorytree.c` | Directory traversal and music library tree |
+    | `playlist.c` | Playlist data structure and serialization |
+    | `cache.c` | Disk cache for album art and metadata |
+    | `img_func.c` | Image processing helpers for album art |
+  </Accordion>
+
+  <Accordion title="src/loader/ — file loading">
+    Handles reading audio files from disk and extracting metadata. Contains the only C++ code in the project (TagLib integration).
+
+    | File | Purpose |
+    |------|---------|
+    | `song_loader.c` | Asynchronous song loading pipeline |
+    | `lyrics.cpp` | Lyrics file loading and parsing |
+    | `tagLibWrapper.cpp` | C++ wrapper around TagLib for tag reading |
+    | `songdatatype.h` | Song data structure definition |
+  </Accordion>
+
+  <Accordion title="src/sys/ — system integration">
+    Platform-specific integrations. These run alongside the main call hierarchy rather than within it.
+
+    | File | Purpose |
+    |------|---------|
+    | `sys_integration.c` | Signal handling and OS-level integration |
+    | `mpris.c` | MPRIS2 D-Bus media player interface (Linux) |
+    | `notifications.c` | Desktop notifications via libnotify |
+    | `discord_rpc.c` | Discord Rich Presence integration |
+    | `macos_nowplaying.m` | macOS Now Playing / MediaPlayer framework (Objective-C) |
+  </Accordion>
+
+  <Accordion title="src/utils/ — utilities">
+    General-purpose helpers used across all layers.
+
+    | File | Purpose |
+    |------|---------|
+    | `file.c` | File system helpers (path handling, existence checks) |
+    | `img_utils.c` | Image loading and scaling utilities |
+    | `term.c` | Terminal capability detection and control sequences |
+    | `utils.c` | Miscellaneous string and math utilities |
+  </Accordion>
+
+  <Accordion title="include/ — vendored libraries">
+    Header-only or source-included third-party libraries bundled directly into the repository.
+
+    | Directory | Library |
+    |-----------|---------|
+    | `include/miniaudio/` | [miniaudio](https://miniaud.io/) — cross-platform audio I/O |
+    | `include/minimp4/` | minimp4 — MP4 demuxer |
+    | `include/nestegg/` | nestegg — WebM/MKV container parser |
+    | `include/stb_image/` | stb_image — image decoding (JPEG, PNG, etc.) |
+  </Accordion>
+</AccordionGroup>
+
+## External dependencies
+
+These libraries are linked at build time and must be present on the system:
+
+<CardGroup cols={2}>
+  <Card title="miniaudio" icon="volume-high">
+    Cross-platform audio I/O. Handles device enumeration and the output callback loop.
+  </Card>
+  <Card title="TagLib" icon="tag">
+    Audio metadata reading. Used via the C++ wrapper in `src/loader/tagLibWrapper.cpp`.
+  </Card>
+  <Card title="Chafa" icon="image">
+    Renders album art as Unicode/ANSI graphics in the terminal.
+  </Card>
+  <Card title="FFTW3" icon="chart-line">
+    Fast Fourier Transform for the spectrum visualizer.
+  </Card>
+  <Card title="libopus / opusfile" icon="file-audio">
+    Opus audio decoding support.
+  </Card>
+  <Card title="libvorbis" icon="file-audio">
+    Ogg Vorbis audio decoding support.
+  </Card>
+  <Card title="faad2" icon="file-audio">
+    AAC/M4A decoding (optional — auto-detected at build time).
+  </Card>
+  <Card title="GLib / GIO" icon="gear">
+    Main loop integration, D-Bus communication (MPRIS), and Unix signal handling.
+  </Card>
+</CardGroup>

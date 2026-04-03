@@ -1,97 +1,59 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "kew — Music for the Shell"
+description: "A terminal music player that searches your local library, builds playlists automatically, and plays audio with full-color covers, lyrics, and visualizations."
 ---
 
-## Setting up
+kew (/kjuː/) is a fast, privacy-respecting terminal music player. Search your library by typing part of any song, album, or artist name — kew finds it and starts playing instantly, no setup required beyond pointing it at your music folder.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install kew on Linux, macOS, Android, or Windows (WSL) using your package manager or from source.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set your music path and start playing in under two minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Command Reference" icon="terminal" href="/usage/commands">
+    Every command, flag, and argument kew accepts from the command line.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Key Bindings" icon="keyboard" href="/usage/key-bindings">
+    Navigate, control playback, and manage your queue entirely from the keyboard.
   </Card>
-</Columns>
+  <Card title="Configuration" icon="gear" href="/customization/configuration">
+    Customize kew's behavior through the `kewrc` config file.
+  </Card>
+  <Card title="Themes" icon="palette" href="/customization/themes">
+    Choose from 20+ bundled themes or create your own.
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## How kew works
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Search your library">
+    Run `kew <search terms>` from any terminal. kew scans your music folder for any directory or file whose name contains your search terms and builds a playlist automatically.
+  </Step>
+  <Step title="Play with full UI">
+    A rich TUI opens showing the track view with album art (sixel graphics in supported terminals), a spectrum visualizer, and synchronized lyrics.
+  </Step>
+  <Step title="Control from the keyboard">
+    Navigate playlists, adjust volume, seek, shuffle, save favorites, and switch themes — all without leaving the terminal.
+  </Step>
+  <Step title="Integrate with your desktop">
+    MPRIS support means media keys, notifications, and apps like playerctl work out of the box on Linux. macOS media keys are also supported.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Key features
 
-## Need inspiration?
+- **Fuzzy search** — partial title matching across song, album, and artist names
+- **Gapless playback** — seamless transitions between tracks
+- **Album art** — full-color covers in sixel-capable terminals via Chafa
+- **Lyrics** — timestamped display from `.lrc` files, Vorbis comments, or SYLT ID3 tags
+- **Visualizations** — built-in spectrum visualizer plus Chroma ASCII visualizations
+- **Theming** — 20+ bundled themes and cover-derived colors
+- **Format support** — MP3, FLAC, AAC/M4A, Opus, OGG, WebM, WAV, AIFF
+- **Privacy** — no tracking, no cloud, no accounts
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Active development and issue tracking has moved to [Codeberg](https://codeberg.org/ravachol/kew). The GitHub repository mirrors the project.
+</Note>

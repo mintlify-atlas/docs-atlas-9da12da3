@@ -1,0 +1,130 @@
+---
+title: "Playlists"
+description: "How kew creates, loads, edits, saves, and manages playlists."
+---
+
+kew is built around a dynamic queue. Every search command creates a playlist automatically, and you can load M3U files, combine paths, edit the queue live, and export it — all without leaving the terminal.
+
+## Auto-generated playlists
+
+When you run `kew <search>`, kew searches your library for the first directory or file whose name matches your terms, then adds all audio files within it to a new playlist.
+
+```bash
+# Finds the "beethoven" directory and queues everything inside it
+kew beet
+
+# Finds "The Cure Greatest Hits" and plays it
+kew cure great
+```
+
+If the matched entry is a directory with more than one sub-directory (e.g., an artist folder with multiple albums), kew shuffles the resulting playlist automatically.
+
+<Note>
+  kew works best when your library is organized as **artist → album → tracks**. Partial search terms match at any level of the hierarchy.
+</Note>
+
+## Loading M3U playlists
+
+Use `kew list <name>` to search your library for an M3U (or M3U8) file and load it.
+
+```bash
+kew list "road trip"
+kew list "favorites"
+```
+
+kew looks for a playlist file whose name matches `<name>` and reads all the tracks listed in it.
+
+## Multi-path playback
+
+The `play` command accepts one or more absolute paths and combines them into a single temporary playlist. Paths can point to directories (albums) or individual files.
+
+```bash
+# Play a single album
+kew play "/home/joe/Musik/Fridge - (2007) The Sun/"
+
+# Play two albums followed by a specific track
+kew play "/home/joe/Musik/Album A/" "/home/joe/Musik/Album B/" "/home/joe/Musik/song.flac"
+```
+
+## Multi-artist playback
+
+Separate artist names with `:` to build a combined playlist from multiple artists. kew searches for each name independently, merges the results, and shuffles the whole thing.
+
+```bash
+kew artistA:artistB:artistC
+```
+
+## Shuffle
+
+<AccordionGroup>
+  <Accordion title="Shuffle at launch">
+    Pass `shuffle` before the search term to shuffle on startup:
+
+    ```bash
+    kew shuffle "dark side of the moon"
+    ```
+
+    Multi-artist searches (`artistA:artistB`) and multi-directory results are always shuffled automatically.
+  </Accordion>
+  <Accordion title="Shuffle inside the player">
+    Press `s` at any time to shuffle the current queue. The playlist order updates immediately.
+  </Accordion>
+</AccordionGroup>
+
+## Repeat modes
+
+Press `r` to cycle through repeat modes:
+
+| Mode | Behavior |
+|---|---|
+| Repeat | Loop the current song indefinitely. |
+| Repeat list | Restart the playlist from the beginning when it ends. |
+| Off | Stop after the last track. |
+
+## Saving playlists
+
+Press `x` to export the current queue as an M3U file. kew saves it to your music folder, named after the first song in the queue.
+
+```
+~/Music/<first-song-name>.m3u
+```
+
+You can reload this file later with `kew list <name>`.
+
+## Favorites
+
+kew has a built-in favorites playlist stored as `kew favorites.m3u` in your music folder.
+
+<Steps>
+  <Step title="Add the current song">
+    Press `.` while a song is playing. It is appended to `kew favorites.m3u`.
+  </Step>
+  <Step title="Play your favorites">
+    Run `kew .` to load and play the favorites playlist (shuffled).
+
+    ```bash
+    kew .
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  A song is not added if it is already in the favorites list. Duplicates are silently skipped.
+</Note>
+
+## Editing the queue
+
+You can modify the queue while music is playing.
+
+| Action | How |
+|---|---|
+| Add a file or folder | Navigate to it in the library view (`F3` / `Shift+X`) and press `Enter`. |
+| Remove a song | Highlight it in the playlist view (`F2` / `Shift+Z`) and press `Delete`. |
+| Move a song up | Press `f` in playlist view. |
+| Move a song down | Press `g` in playlist view. |
+| Jump to a song | Type the song number, then press `G` or `Enter`. |
+| Clear the queue | Press `Backspace`. |
+
+## Searching and enqueueing from within the player
+
+Press `F5` (or `Shift+V`) to open the search view. Type to filter your library and press `Enter` to add matching results to the queue without interrupting what is currently playing.

@@ -1,0 +1,225 @@
+---
+title: "Configuration"
+description: "Customize kew's behavior through the kewrc config file, including music library path, UI options, and key bindings."
+---
+
+kew reads its configuration from a plain-text file called `kewrc`. On startup, if no config file is found, kew generates a fresh default one automatically.
+
+## Config file location
+
+<Tabs>
+  <Tab title="Linux">
+    ```
+    ~/.config/kew/kewrc
+    ```
+  </Tab>
+  <Tab title="macOS">
+    ```
+    ~/Library/Preferences/kew/kewrc
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  kew never modifies `kewrc` except when you run `kew path` to set your music library location. All other in-app changes (volume, repeat, shuffle, theme) are tracked in a separate state file.
+</Note>
+
+## State file
+
+Settings you change while kew is running — such as volume, repeat mode, and color mode — are stored in a separate state file called `kewstaterc`, located in the same directory as `kewrc`. This keeps your hand-edited config intact.
+
+## Regenerating the config
+
+If you delete `kewrc`, kew will generate a new default config the next time it starts. This is the only way to get newly added config options to appear in your file, since kew does not modify existing configs to add new keys.
+
+<Tip>
+  If you've upgraded kew and want access to new config options, back up your current `kewrc`, delete it, let kew regenerate it, then copy your customizations back in.
+</Tip>
+
+---
+
+## Config options
+
+All options use `key = value` syntax. Lines beginning with `#` are comments.
+
+### Library
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `path` | `~/Music` | Path to your music library. Can also be set by running `kew path "/your/path"`. |
+
+### Display
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `hideLogo` | `0` | Set to `1` to hide the kew logo in the UI. |
+| `hideFooter` | `0` | Set to `1` to hide the footer bar. |
+| `hideHelp` | `0` | Set to `1` to hide the help hints. |
+| `hideSideCover` | `0` | Set to `1` to hide the side album cover panel. |
+| `hideTimeStatus` | `0` | Set to `1` to hide the elapsed/remaining time display. |
+| `hideGlimmeringText` | `0` | Set to `1` to disable the animated glimmering text effect. |
+| `trackTitleAsWindowTitle` | `1` | Set to `0` to stop kew from updating the terminal window title with the current track. |
+| `stripTrackNumbers` | `1` | Set to `0` to keep track number prefixes (e.g. `01 - `) in displayed titles. |
+| `titleDelay` | `9` | Delay (in frames) before the track title begins scrolling. |
+
+### Covers and visuals
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `coverEnabled` | `1` | Set to `0` to disable album cover display entirely. |
+| `coverAnsi` | `0` | Set to `1` to default to ASCII art covers instead of sixel images. |
+| `colorMode` | `1` (Linux) / `0` (macOS) | Controls how colors are derived. `0` = 16-color ANSI palette (default theme), `1` = colors derived from the track cover, `2` = colors from a TrueColor theme. |
+
+### Visualizer
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `visualizerEnabled` | `1` | Set to `0` to disable the spectrum visualizer on startup. |
+| `visualizerHeight` | `6` | Height of the visualizer in terminal rows. |
+| `visualizerBarWidth` | `2` | Bar width: `0` = thin bars, `1` = double-width bars, `2` = auto (based on window size). |
+| `visualizerColorType` | `2` | Color layout mode: `0` = lighten, `1` = brightness by bar height, `2` = reversed, `3` = reversed darken. |
+| `visualizerBrailleMode` | `0` | Set to `1` to render the visualizer using Braille characters for higher resolution. |
+
+### Progress bar characters
+
+The progress bar is split into three segments — elapsed, approaching (near the playhead), and current (the playhead itself). Each segment has an even and odd character for alternating patterns.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `progressBarElapsedEvenChar` | `━` | Character for elapsed (even) positions. |
+| `progressBarElapsedOddChar` | `━` | Character for elapsed (odd) positions. |
+| `progressBarApproachingEvenChar` | `━` | Character for the region approaching the playhead (even). |
+| `progressBarApproachingOddChar` | `━` | Character for the region approaching the playhead (odd). |
+| `progressBarCurrentEvenChar` | `━` | Character at the playhead position (even). |
+| `progressBarCurrentOddChar` | `━` | Character at the playhead position (odd). |
+
+### Playback
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `lastVolume` | `100` | Volume level (0–100) restored on startup. |
+| `quitOnStop` | `0` | Set to `1` to exit kew when the playlist finishes. |
+| `saveRepeatShuffleSettings` | `1` | Set to `0` to not persist repeat and shuffle state between sessions. |
+| `replayGainCheckFirst` | `0` | Set to `1` to prefer replay gain tags for volume normalization. |
+
+### Notifications and integrations
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `allowNotifications` | `1` | Set to `0` to disable desktop notifications. |
+| `discordRPCEnabled` | `1` | Set to `0` to disable Discord Rich Presence (status display). |
+
+### Mouse
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `mouseEnabled` | `1` | Set to `0` to disable mouse support entirely. |
+| `mouseLeftClickAction` | — | Action triggered by a left click. |
+| `mouseMiddleClickAction` | — | Action triggered by a middle click. |
+| `mouseRightClickAction` | — | Action triggered by a right click. |
+| `mouseScrollUpAction` | — | Action triggered by scrolling up. |
+| `mouseScrollDownAction` | — | Action triggered by scrolling down. |
+| `mouseAltScrollUpAction` | — | Action triggered by Alt + scroll up. |
+| `mouseAltScrollDownAction` | — | Action triggered by Alt + scroll down. |
+
+### Chroma
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `chromaPreset` | `0` | The Chroma visualization preset index to use when Chroma is installed. |
+
+### Themes
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `theme` | `default` | Name of the active theme (without the `.theme` extension). |
+
+---
+
+## Custom key bindings
+
+You can remap any action using the `bind` directive. The syntax is:
+
+```
+bind = <key>, <action>, <args>
+```
+
+The third field (`args`) is optional and only applies to actions that accept parameters (such as volume steps).
+
+### Example
+
+```ini
+# Volume up by 5% when pressing +
+bind = +, volUp, +5%
+
+# Use ] to go to the next track
+bind = ], nextSong
+
+# Use [ to go to the previous track
+bind = [, prevSong
+
+# Alt+Enter to enqueue and immediately play
+bind = Alt+Enter, enqueueAndPlay
+```
+
+### Available actions
+
+| Action | Description |
+|--------|-------------|
+| `playPause` | Toggle play/pause |
+| `nextSong` | Next track |
+| `prevSong` | Previous track |
+| `volUp` | Increase volume (optional `+N%` arg) |
+| `volDown` | Decrease volume (optional `-N%` arg) |
+| `seekForward` | Seek forward |
+| `seekBack` | Seek backward |
+| `toggleVisualizer` | Toggle the spectrum visualizer |
+| `toggleAscii` | Toggle ASCII / sixel cover art |
+| `toggleRepeat` | Cycle repeat mode |
+| `toggleNotifications` | Toggle desktop notifications |
+| `shuffle` | Shuffle the playlist |
+| `cycleColorMode` | Cycle color derivation mode |
+| `cycleThemes` | Cycle through available themes |
+| `cycleVisualization` | Cycle Chroma visualizations |
+| `enqueue` | Enqueue selected item |
+| `enqueueAndPlay` | Enqueue and immediately play |
+| `showPlaylist` | Switch to playlist view |
+| `showLibrary` | Switch to library view |
+| `showTrack` | Switch to track view |
+| `showSearch` | Switch to search view |
+| `showHelp` | Switch to key bindings view |
+| `showLyricsPage` | Show full-page lyrics |
+| `scrollUp` | Scroll up |
+| `scrollDown` | Scroll down |
+| `nextView` | Switch to next view |
+| `prevView` | Switch to previous view |
+| `nextPage` | Next page |
+| `prevPage` | Previous page |
+| `moveSongUp` | Move song up in playlist |
+| `moveSongDown` | Move song down in playlist |
+| `exportPlaylist` | Save playlist to an m3u file |
+| `addToFavorites_playlist` | Add current song to favorites |
+| `updateLibrary` | Refresh the music library |
+| `sortLibrary` | Sort the library |
+| `remove` | Remove item from playlist |
+| `clearPlaylist` | Clear the entire playlist |
+| `stop` | Stop playback |
+| `quit` | Quit kew |
+
+### Supported key names
+
+In addition to printable characters (`a`–`z`, `0`–`9`, `+`, `-`, etc.), you can use these named keys:
+
+```
+Up, Down, Left, Right
+F1–F12
+Enter, Esc, Space, Tab, BackTab, Backspace
+Insert, Delete, Home, End, PgUp, PgDn
+Ctrl, Alt, Shift  (as modifiers, combined with + e.g. Ctrl+s)
+mouseLeft, mouseRight, mouseMiddle
+mouseWheelUp, mouseWheelDown
+```
+
+<Note>
+  If you have an older kew install, the `bind =` style may not appear in your config. Delete `kewrc` and let kew regenerate it to get the current format.
+</Note>

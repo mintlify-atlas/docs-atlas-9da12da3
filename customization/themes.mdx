@@ -1,0 +1,315 @@
+---
+title: "Themes"
+description: "Switch between bundled themes, create your own, or use colors derived from album covers."
+---
+
+kew ships with a collection of built-in themes and supports fully custom themes placed in your config directory.
+
+## Switching themes
+
+Press `t` while kew is running to cycle forward through all available themes.
+
+To set a specific theme from the command line:
+
+```bash
+kew theme midnight
+```
+
+The theme name is the filename without the `.theme` extension. The active theme is stored in `kewstaterc` and persists between sessions.
+
+---
+
+## Bundled themes
+
+kew includes the following themes out of the box:
+
+<CardGroup cols={3}>
+  <Card title="army" icon="shield">
+    Military greens and earth tones.
+  </Card>
+  <Card title="bunker" icon="lock">
+    Dark, muted underground palette.
+  </Card>
+  <Card title="catpuccin" icon="cat">
+    Pastel Catppuccin-inspired colors.
+  </Card>
+  <Card title="cyberpunk" icon="zap">
+    High-contrast neons on dark backgrounds.
+  </Card>
+  <Card title="default" icon="monitor">
+    16-color ANSI palette — adapts to your terminal profile.
+  </Card>
+  <Card title="forest" icon="tree-pine">
+    Deep greens and natural earth hues.
+  </Card>
+  <Card title="gruvbox" icon="square">
+    Warm retro-groove dark theme.
+  </Card>
+  <Card title="gruvboxlight" icon="sun">
+    Gruvbox variant for light backgrounds.
+  </Card>
+  <Card title="marianatrench" icon="waves">
+    Deep ocean blues and teals.
+  </Card>
+  <Card title="midnight" icon="moon">
+    Pure minimalism — blacks, whites, and grays.
+  </Card>
+  <Card title="monochrome" icon="circle">
+    Strict black-and-white, no color.
+  </Card>
+  <Card title="neutral" icon="minus">
+    Balanced neutral tones for any background.
+  </Card>
+  <Card title="paper" icon="file">
+    Light, document-like palette.
+  </Card>
+  <Card title="pewter" icon="droplet">
+    Cool blue-grays and steel tones.
+  </Card>
+  <Card title="purple" icon="gem">
+    Rich purples and violet accents.
+  </Card>
+  <Card title="ravachol" icon="music">
+    The author's own signature theme.
+  </Card>
+  <Card title="solarizedlight" icon="sun">
+    Solarized palette for light terminals.
+  </Card>
+  <Card title="synthwave" icon="radio">
+    Retro-futuristic pinks and purples.
+  </Card>
+  <Card title="tokyonight" icon="building">
+    Tokyo Night — cool blues and purples.
+  </Card>
+</CardGroup>
+
+<Note>
+  Do not edit the bundled theme files directly. They are managed by kew and may be overwritten on upgrade. Instead, copy the file with a new name and edit your copy.
+</Note>
+
+---
+
+## Theme file format
+
+Themes are plain-text `.theme` files. Colors can be specified as hex values (`#rrggbb`) or as ANSI 16-color indices (`0`–`15`, or `-1` for the terminal's default foreground).
+
+Here is the complete `midnight.theme` as a reference:
+
+```ini midnight.theme
+[theme]
+name=Midnight
+author=Ravachol
+
+# Core colors
+accent=#ffffff
+text=#cccccc
+textDim=#888888
+textMuted=#444444
+
+# General Colors
+logo=#444444
+header=#444444
+footer=#444444
+help=#888888
+link=#aaaaaa
+nowplaying=#ffffff
+
+# Playlist View
+playlist.rownum=#444444
+playlist.title=#cccccc
+playlist.playing=#ffffff
+
+# Track View
+trackview.title=#ffffff
+trackview.artist=#ffffff
+trackview.album=#888888
+trackview.year=#888888
+trackview.time=#cccccc
+trackview.visualizer=#222222
+trackview.lyrics=#ffffff
+
+# Library View
+library.artist=#ffffff
+library.album=#888888
+library.track=#cccccc
+library.enqueued=#aaaaaa
+library.playing=#ffffff
+
+# Search
+search.label=#888888
+search.query=#cccccc
+search.result=#cccccc
+search.enqueued=#aaaaaa
+search.playing=#ffffff
+
+# Progress
+progress.filled=#ffffff
+progress.empty=#222222
+progress.elapsed=#ffffff
+
+# Status
+status.info=-1        # Default foreground
+status.warning=#787878
+status.error=#787878
+status.success=#787878
+```
+
+### Color keys reference
+
+<AccordionGroup>
+  <Accordion title="Core colors">
+    These four colors underpin the entire UI. Most other elements default to one of these when not explicitly set.
+
+    | Key | Description |
+    |-----|-------------|
+    | `accent` | Primary accent color used for highlights and active elements. |
+    | `text` | Default text color for most content. |
+    | `textDim` | Subdued text, used for secondary information. |
+    | `textMuted` | Heavily muted text, used for decorative or least-important elements. |
+  </Accordion>
+
+  <Accordion title="General">
+    | Key | Description |
+    |-----|-------------|
+    | `logo` | kew logo color. |
+    | `header` | Top header bar color. |
+    | `footer` | Bottom footer bar color. |
+    | `help` | Help hints text color. |
+    | `link` | Hyperlink and reference color. |
+    | `nowplaying` | Currently playing track indicator color. |
+  </Accordion>
+
+  <Accordion title="Playlist view">
+    | Key | Description |
+    |-----|-------------|
+    | `playlist.rownum` | Row number text color. |
+    | `playlist.title` | Track title color in the playlist. |
+    | `playlist.playing` | Color of the currently playing track row. |
+  </Accordion>
+
+  <Accordion title="Track view">
+    | Key | Description |
+    |-----|-------------|
+    | `trackview.title` | Track title in the track/now-playing view. |
+    | `trackview.artist` | Artist name color. |
+    | `trackview.album` | Album name color. |
+    | `trackview.year` | Release year color. |
+    | `trackview.time` | Playback time color. |
+    | `trackview.visualizer` | Visualizer bar color. |
+    | `trackview.lyrics` | Lyrics text color. |
+  </Accordion>
+
+  <Accordion title="Library view">
+    | Key | Description |
+    |-----|-------------|
+    | `library.artist` | Artist name color in library. |
+    | `library.album` | Album name color in library. |
+    | `library.track` | Track name color in library. |
+    | `library.enqueued` | Color of enqueued items. |
+    | `library.playing` | Color of the currently playing item. |
+  </Accordion>
+
+  <Accordion title="Search view">
+    | Key | Description |
+    |-----|-------------|
+    | `search.label` | Search prompt label color. |
+    | `search.query` | Color of the typed search query. |
+    | `search.result` | Search result item color. |
+    | `search.enqueued` | Color of enqueued search results. |
+    | `search.playing` | Color of the currently playing search result. |
+  </Accordion>
+
+  <Accordion title="Progress bar">
+    | Key | Description |
+    |-----|-------------|
+    | `progress.filled` | Filled (elapsed) portion of the progress bar. |
+    | `progress.empty` | Unfilled (remaining) portion of the progress bar. |
+    | `progress.elapsed` | Elapsed time indicator color. |
+  </Accordion>
+
+  <Accordion title="Status messages">
+    | Key | Description |
+    |-----|-------------|
+    | `status.info` | Informational status messages. |
+    | `status.warning` | Warning messages. |
+    | `status.error` | Error messages. |
+    | `status.success` | Success messages. |
+  </Accordion>
+</AccordionGroup>
+
+### ANSI 16-color palette
+
+When targeting terminals that don't support true color, use integer indices instead of hex values:
+
+```ini
+# ANSI color indices
+# 0   Black             8   Bright Black (Gray)
+# 1   Red               9   Bright Red
+# 2   Green             10  Bright Green
+# 3   Yellow            11  Bright Yellow
+# 4   Blue              12  Bright Blue
+# 5   Magenta           13  Bright Magenta
+# 6   Cyan              14  Bright Cyan
+# 7   White             15  Bright White
+# -1  Default terminal foreground
+```
+
+The `default.theme` uses ANSI indices exclusively and adapts to your terminal's color profile.
+
+---
+
+## Installing a custom theme
+
+<Steps>
+  <Step title="Create the themes directory">
+    <Tabs>
+      <Tab title="Linux">
+        ```bash
+        mkdir -p ~/.config/kew/themes
+        ```
+      </Tab>
+      <Tab title="macOS">
+        ```bash
+        mkdir -p ~/Library/Preferences/kew/themes
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Copy a bundled theme to use as a base">
+    Copy one of the bundled themes from your kew share directory and give it a new name:
+    ```bash
+    cp /usr/local/share/kew/themes/midnight.theme ~/.config/kew/themes/mytheme.theme
+    ```
+  </Step>
+  <Step title="Edit your new theme file">
+    Open `mytheme.theme` in any text editor and adjust the colors. Save the file.
+  </Step>
+  <Step title="Apply your theme">
+    ```bash
+    kew theme mytheme
+    ```
+    Or press `t` in kew to cycle through themes until yours appears.
+  </Step>
+</Steps>
+
+---
+
+## Colors derived from covers
+
+Instead of a fixed theme, kew can derive the UI palette from the current track's album art. Press `i` while kew is running to cycle between color modes:
+
+- **Mode 0** — 16-color ANSI palette from the default theme (adapts to your terminal profile)
+- **Mode 1** — Colors derived from the current track's album cover (dynamic; default on Linux)
+- **Mode 2** — Colors from a TrueColor theme
+
+<Tip>
+  If colors look wrong or clashes with your cover art, keep pressing `i` to find a mode that works, or switch to a static theme.
+</Tip>
+
+---
+
+## Theme editor
+
+An interactive browser-based theme editor by [@bholroyd](https://github.com/bholroyd) lets you preview and export themes without editing files by hand:
+
+[https://bholroyd.github.io/Kew-tip/](https://bholroyd.github.io/Kew-tip/)

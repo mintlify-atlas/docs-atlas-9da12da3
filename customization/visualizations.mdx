@@ -1,0 +1,88 @@
+---
+title: "Visualizations"
+description: "Use kew's built-in spectrum visualizer or add rich ASCII visualizations through Chroma."
+---
+
+kew offers two distinct visualization systems: a built-in spectrum analyzer, and optional ASCII art animations powered by the separate Chroma tool.
+
+---
+
+## Built-in spectrum visualizer
+
+kew includes a spectrum visualizer that displays a frequency bar graph in the track view.
+
+Press `v` to toggle the visualizer on or off at any time.
+
+You can customize its appearance in `kewrc`:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `visualizerEnabled` | `1` | Whether the visualizer is shown on startup. |
+| `visualizerHeight` | `6` | Height of the visualizer in terminal rows. |
+| `visualizerBarWidth` | `2` | Width of each frequency bar in columns. |
+| `visualizerColorType` | `2` | Color layout mode: `0` = lighten, `1` = brightness by bar height, `2` = reversed, `3` = reversed darken. |
+| `visualizerBrailleMode` | `0` | Set to `1` to use Braille characters for a higher-resolution display. |
+
+The visualizer color inherits from the active theme via the `trackview.visualizer` key.
+
+---
+
+## Chroma ASCII visualizations
+
+Starting with kew 4.0, you can extend kew with animated ASCII visualizations provided by [Chroma](https://github.com/yuri-xyz/chroma) — a separate tool that feeds frames into kew without adding any dependency bloat.
+
+### Installing Chroma
+
+<Steps>
+  <Step title="Install Chroma">
+    Follow the installation instructions in the Chroma repository:
+
+    [https://github.com/yuri-xyz/chroma](https://github.com/yuri-xyz/chroma)
+  </Step>
+  <Step title="Start kew">
+    Launch kew as normal. Chroma integrates automatically once installed.
+  </Step>
+  <Step title="Switch to track view">
+    Press `F4` (or `Shift+c` on macOS) to open the track view, where Chroma visualizations are displayed.
+  </Step>
+  <Step title="Cycle through visualizations">
+    Press `c` to cycle through the available Chroma presets.
+  </Step>
+</Steps>
+
+### Disabling Chroma visualizations
+
+Press `b` to disable Chroma visualizations and return to the standard cover art display.
+
+---
+
+## Troubleshooting display issues
+
+<AccordionGroup>
+  <Accordion title="Colors look wrong or washed out">
+    Press `i` to cycle through color modes. kew can derive colors from the terminal profile, from album cover art, or from your `kewrc` config. One of these modes will look correct on your terminal.
+  </Accordion>
+
+  <Accordion title="The visualizer looks distorted or garbled">
+    Press `v` to turn the visualizer off. Some terminal emulators or font configurations can cause rendering artifacts in the bar graph.
+  </Accordion>
+
+  <Accordion title="Sixel album art looks wrong or broken">
+    Press `b` to switch to ASCII art covers. Sixel graphics require a terminal emulator with explicit sixel support. If your terminal doesn't support sixels, ASCII mode will always render correctly.
+  </Accordion>
+
+  <Accordion title="What terminals work best with kew?">
+    A terminal emulator that supports both TrueColor and sixel graphics gives the best experience — full-color covers and smooth visualizations.
+
+    Recommended terminals:
+    - [Kitty](https://sw.kovidgoyal.net/kitty/)
+    - [WezTerm](https://wezfurlong.org/wezterm/)
+
+    For a full list of terminals and their sixel support status, see:
+    [https://www.arewesixelyet.com/](https://www.arewesixelyet.com/)
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+  If you're unsure whether your terminal supports sixels, press `b` to switch to ASCII covers. kew works well in any terminal — sixel support is optional.
+</Info>

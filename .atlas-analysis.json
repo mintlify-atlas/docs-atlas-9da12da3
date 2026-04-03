@@ -1,0 +1,91 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "kew",
+  "projectDescription": "A terminal music player that searches your local library, builds playlists automatically, and plays audio with full-color covers, lyrics, visualizations, and MPRIS integration.",
+  "theme": "palm",
+  "primaryColor": "#75a3ee",
+  "lightColor": "#f4bfa7",
+  "darkColor": "#212121",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/commands",
+              "usage/key-bindings",
+              "usage/playlists"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/configuration",
+              "customization/themes",
+              "customization/visualizations"
+            ]
+          },
+          {
+            "group": "Platform Guides",
+            "pages": [
+              "platforms/linux",
+              "platforms/macos",
+              "platforms/android"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/architecture",
+              "contributing/building"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Fuzzy search of local music library by song, album, or artist",
+    "Automatic playlist creation from search matches",
+    "Full-color album art via sixel-capable terminals (Chafa)",
+    "Spectrum visualizer and optional Chroma ASCII visualizations",
+    "Lyrics display from .lrc files, Vorbis comments, or SYLT ID3 tags",
+    "Gapless playback across tracks",
+    "MPRIS desktop integration and Discord Rich Presence",
+    "Extensive theming system with 20+ bundled themes",
+    "Supports MP3, FLAC, AAC/M4A, Opus, OGG, WebM, WAV, AIFF",
+    "Replay gain support",
+    "Works on Linux, macOS, Android (Termux), and WSL"
+  ],
+  "publicApiSurface": [
+    "kew <search terms>",
+    "kew all",
+    "kew albums",
+    "kew dir <album>",
+    "kew song <song>",
+    "kew play <path> [<path2> ...]",
+    "kew list <playlist>",
+    "kew theme <themename>",
+    "kew shuffle <album>",
+    "kew path <music-path>",
+    "kew artistA:artistB:artistC",
+    "kew . (favorites)",
+    "kew --nocover",
+    "kew --noui",
+    "kew -q / --quitonstop",
+    "kew -e / --exact",
+    "kew --version",
+    "kew --help"
+  ]
+}

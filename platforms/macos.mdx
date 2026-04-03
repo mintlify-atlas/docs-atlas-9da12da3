@@ -1,0 +1,113 @@
+---
+title: "macOS"
+description: "Install and configure kew on macOS using Homebrew, with notes on terminal recommendations, media key support, and macOS-specific key bindings."
+---
+
+## Homebrew Installation (Recommended)
+
+The easiest way to install kew on macOS is via Homebrew:
+
+```bash
+brew install kew
+```
+
+This installs kew and all required dependencies automatically.
+
+## Manual Installation
+
+If you prefer to build from source, follow these steps.
+
+<Steps>
+  <Step title="Install Xcode Command Line Tools">
+    ```bash
+    xcode-select --install
+    ```
+  </Step>
+  <Step title="Install dependencies via Homebrew">
+    ```bash
+    brew install gettext faad2 taglib chafa fftw opus opusfile libvorbis libogg glib pkg-config make
+    ```
+  </Step>
+  <Step title="Clone and build kew">
+    ```bash
+    git clone https://codeberg.org/ravachol/kew.git
+    cd kew
+    make -j4
+    sudo make install
+    ```
+  </Step>
+</Steps>
+
+### Uninstalling
+
+To remove a manually installed kew:
+
+```bash
+sudo make uninstall
+```
+
+To also remove configuration and state files:
+
+```bash
+rm -rf ~/Library/Preferences/kew/
+```
+
+## macOS-Specific Notes
+
+### Visualizer and Album Colors
+
+The visualizer and album cover colors are **disabled by default** on macOS, because the built-in Terminal.app does not handle them well. To enable them:
+
+- Press `v` to toggle the visualizer.
+- Press `i` to cycle through color modes (including colors derived from the album cover).
+
+### Terminal Recommendation
+
+For the best visual experience — including full-color sixel album art — use a sixel-capable terminal emulator:
+
+<CardGroup cols={2}>
+  <Card title="kitty" icon="terminal">
+    A fast, GPU-accelerated terminal with full sixel support. Install via `brew install --cask kitty`.
+  </Card>
+  <Card title="WezTerm" icon="terminal">
+    A cross-platform terminal with sixel support. Install via `brew install --cask wezterm`.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Check [arewesixelyet.com](https://www.arewesixelyet.com/) for an up-to-date list of terminals with sixel support.
+</Tip>
+
+### Media Key Support
+
+kew supports macOS **media keys** (play/pause, next track, previous track) via the MediaPlayer framework. This is enabled automatically — no configuration is required.
+
+### Key Bindings
+
+On macOS, function keys (F2–F6) are often intercepted by the system or mapped to hardware controls. kew provides `Shift` key alternatives for these actions:
+
+| Action | Standard | macOS Alternative |
+|---|---|---|
+| Show/hide playlist view | `F2` | `Shift+z` |
+| Show/hide library view | `F3` | `Shift+x` |
+| Show/hide track view | `F4` | `Shift+c` |
+| Show/hide search view | `F5` | `Shift+v` |
+| Show/hide key bindings | `F6` | `Shift+b` |
+
+## Configuration
+
+| Path | Purpose |
+|---|---|
+| `~/Library/Preferences/kew/kewrc` | Main configuration file |
+| `~/Library/Preferences/kew/kewstaterc` | In-app state (managed by kew) |
+| `~/Library/Preferences/kew/themes/` | User themes directory |
+
+<Note>
+  Do not edit the built-in themes directly — they are managed by kew and may be overwritten on update. Copy a theme file with a new name and edit the copy instead.
+</Note>
+
+To change the music library path, run:
+
+```bash
+kew path "/path/to/your/music"
+```

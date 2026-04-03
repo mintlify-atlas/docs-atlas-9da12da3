@@ -1,0 +1,128 @@
+---
+title: "Android (Termux)"
+description: "Run kew on Android using Termux, with step-by-step setup for dependencies, storage access, optional M4A support, and volume key configuration."
+---
+
+kew runs on Android via [Termux](https://termux.dev), a terminal emulator that provides a Linux-like environment on Android without root.
+
+## Requirements
+
+<Warning>
+  Install Termux from **GitHub**, not the Google Play Store. The Play Store version is outdated and no longer maintained.
+</Warning>
+
+You need two apps:
+
+<CardGroup cols={2}>
+  <Card title="Termux" icon="android" href="https://github.com/termux/termux-app/releases/">
+    Terminal emulator for Android. Download the latest APK from the GitHub releases page.
+  </Card>
+  <Card title="Termux:API" icon="plug" href="https://github.com/termux/termux-api/releases/">
+    Plugin that provides system API access (audio, storage, etc.). Download the latest APK from GitHub releases.
+  </Card>
+</CardGroup>
+
+Enable installation from unknown sources in your Android settings, then install both APKs.
+
+## Installation
+
+<Steps>
+  <Step title="Update Termux and install dependencies">
+    Open Termux and run:
+
+    ```bash
+    pkg install tur-repo -y && yes | pkg upgrade -y && pkg install clang pkg-config \
+      taglib fftw git make chafa glib libopus opusfile libvorbis libogg dbus termux-api
+    ```
+
+    This adds the TUR (Termux User Repository) for additional packages, upgrades the base system, and installs all required kew dependencies.
+  </Step>
+  <Step title="Check media volume">
+    On your Android device, go to **Settings → Sound and Vibration → Volume** and confirm the Media volume is not set to zero. kew will not produce audio output if media volume is muted at the system level.
+  </Step>
+  <Step title="Enable storage access">
+    Grant Termux access to your device's storage:
+
+    ```bash
+    termux-setup-storage
+    ```
+
+    Tap **Allow** when prompted. This makes your music library accessible at `~/storage/music`.
+  </Step>
+  <Step title="(Optional) Build faad2 for M4A support">
+    M4A/AAC files require `faad2`, which must be built from source on Termux:
+
+    ```bash
+    pkg install cmake make clang
+    git clone https://github.com/knik0/faad2
+    cd faad2
+    cmake -DCMAKE_EXE_LINKER_FLAGS="-lm" . \
+      -DCMAKE_INSTALL_PREFIX=/data/data/com.termux/files/usr
+    make install
+    ```
+
+    Once installed, kew will detect `faad2` automatically at build time.
+  </Step>
+  <Step title="Clone and build kew">
+    ```bash
+    git clone https://codeberg.org/ravachol/kew.git
+    cd kew
+    make -j4
+    make install
+    ```
+
+    <Note>
+      Run without `sudo` — Termux does not use sudo. You can re-run these same commands later to update kew to the latest version.
+    </Note>
+  </Step>
+  <Step title="Set your music library path">
+    Tell kew where your music is stored. For music synced to your device:
+
+    ```bash
+    kew path ~/storage/music
+    ```
+
+    Replace `~/storage/music` with the actual path to your music folder if it differs.
+  </Step>
+  <Step title="Run kew">
+    ```bash
+    kew
+    ```
+
+    kew opens the library view. Use arrow keys to navigate, `Enter` to play.
+  </Step>
+</Steps>
+
+## Volume Key Configuration
+
+By default, Android volume keys scroll the terminal rather than controlling playback volume. To route volume keys to kew instead:
+
+```bash
+nano ~/.termux/termux.properties
+```
+
+Find and uncomment this line (remove the `#`):
+
+```
+volume-keys = volume
+```
+
+Save the file with `Ctrl+X`, then restart Termux for the change to take effect.
+
+## Key Bindings
+
+On Android, function keys (F2–F6) are not available. Use the `Shift` key alternatives:
+
+| Action | Key |
+|---|---|
+| Show/hide playlist view | `Shift+z` |
+| Show/hide library view | `Shift+x` |
+| Show/hide track view | `Shift+c` |
+| Show/hide search view | `Shift+v` |
+| Show/hide key bindings | `Shift+b` |
+
+All other key bindings work as documented in the main key bindings reference.
+
+<Tip>
+  MPRIS and Discord Rich Presence are automatically disabled on Android — no configuration changes are needed.
+</Tip>

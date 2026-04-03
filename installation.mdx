@@ -1,0 +1,140 @@
+---
+title: "Installation"
+description: "Install kew on Linux, macOS, Android, or Windows (WSL) using your package manager or by building from source."
+---
+
+## Package manager (recommended)
+
+kew is packaged for many Linux distributions, macOS via Homebrew, and more. Using your distro's package manager is the easiest way to install and keep kew up to date.
+
+<Note>
+  kew is available in repositories for Debian, Ubuntu, Arch Linux, Alpine, Fedora, openSUSE, FreeBSD, and others. Check [Repology](https://repology.org/project/kew/versions) for the current packaging status across distros.
+</Note>
+
+If kew is not available for your distro yet, or you want the latest development version, follow the [manual installation](#manual-installation) instructions below.
+
+## Manual installation
+
+### Dependencies
+
+kew requires the following libraries:
+
+- FFTW
+- Chafa
+- libopus
+- opusfile
+- libvorbis
+- libogg
+- TagLib
+- glib2
+- pkg-config
+- faad2 _(optional — enables AAC/M4A support; auto-detected at build time)_
+
+Install the dependencies for your platform, then follow the [build steps](#build-and-install).
+
+<Tabs>
+  <Tab title="Debian / Ubuntu">
+    ```bash
+    sudo apt install -y pkg-config libfaad-dev libtag1-dev libfftw3-dev \
+      libopus-dev libopusfile-dev libvorbis-dev libogg-dev git gcc make \
+      libchafa-dev libglib2.0-dev libgdk-pixbuf-2.0-dev
+    ```
+  </Tab>
+  <Tab title="Arch Linux">
+    ```bash
+    sudo pacman -Syu --noconfirm --needed \
+      pkg-config faad2 taglib fftw git gcc make \
+      chafa glib2 opus opusfile libvorbis libogg
+    ```
+  </Tab>
+  <Tab title="macOS">
+    Install the Xcode command-line tools first:
+
+    ```bash
+    xcode-select --install
+    ```
+
+    Then install dependencies via Homebrew:
+
+    ```bash
+    brew install gettext faad2 taglib chafa fftw opus opusfile \
+      libvorbis libogg glib pkg-config make
+    ```
+
+    <Note>
+      A sixel-capable terminal such as [kitty](https://sw.kovidgoyal.net/kitty/) or [WezTerm](https://wezfurlong.org/wezterm/) is recommended on macOS. The visualizer and album colors are disabled by default because the built-in Terminal app handles them poorly — press `v` and `i` to enable them.
+    </Note>
+  </Tab>
+  <Tab title="Fedora">
+    ```bash
+    sudo dnf install -y pkg-config taglib-devel fftw-devel opus-devel \
+      opusfile-devel libvorbis-devel libogg-devel git gcc make \
+      chafa-devel libatomic gcc-c++ glib2-devel
+    ```
+
+    To add AAC/M4A support, also install:
+
+    ```bash
+    sudo dnf install faad2-devel faad2
+    ```
+  </Tab>
+  <Tab title="openSUSE">
+    ```bash
+    sudo zypper install -y pkgconf taglib fftw3-devel opusfile-devel \
+      libvorbis-devel libogg-devel git chafa-devel gcc make \
+      glib2-devel faad2 faad2-devel gcc-c++ libtag-devel
+    ```
+  </Tab>
+  <Tab title="Android (Termux)">
+    Android installation requires additional setup. See the full [Android guide](/platforms/android) for step-by-step instructions including Termux and Termux-API setup.
+  </Tab>
+  <Tab title="Windows (WSL)">
+    1. Install [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install).
+    2. Follow the **Debian / Ubuntu** instructions above inside your WSL environment.
+    3. On Windows 11, PulseAudio works out of the box. On Windows 10, you need to configure PulseAudio manually — see [this guide](https://www.linuxuprising.com/2021/03/how-to-get-sound-pulseaudio-to-work-on.html) for setup instructions.
+  </Tab>
+</Tabs>
+
+### Build and install
+
+Clone the repository from Codeberg:
+
+```bash
+git clone https://codeberg.org/ravachol/kew.git
+cd kew
+```
+
+Build and install:
+
+```bash
+make -j4
+sudo make install
+```
+
+## NixOS
+
+A Nix flake is available in the repository. To run kew directly:
+
+```nix
+nix run codeberg:ravachol/kew
+```
+
+Or add it to your NixOS configuration by referencing the `flake.nix` in the kew repository.
+
+## Uninstalling
+
+If you installed kew manually, run:
+
+```bash
+sudo make uninstall
+```
+
+To also remove your settings, delete the configuration directory:
+
+```bash
+# Linux
+rm -rf ~/.config/kew/
+
+# macOS
+rm -rf ~/Library/Preferences/kew/
+```

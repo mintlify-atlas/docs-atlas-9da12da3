@@ -1,0 +1,113 @@
+---
+title: "Key Bindings"
+description: "All keyboard shortcuts available in the kew terminal music player."
+---
+
+kew is controlled entirely from the keyboard. The tables below cover every binding grouped by function.
+
+<Note>
+  Some terminals (macOS Terminal, Android terminal emulators) do not support F-keys. Use the **Shift+letter** (lowercase) alternates listed in the Views section instead.
+</Note>
+
+## Basic controls
+
+| Key | Action |
+|---|---|
+| `Space`, `p`, right mouse button | Play or pause |
+| `Enter` | Play or enqueue / dequeue the selected item |
+| `←` / `h` | Previous track |
+| `→` / `l` | Next track |
+| `↑` / `k` | Scroll up |
+| `↓` / `j` | Scroll down |
+| `+` / `=` | Volume up |
+| `-` | Volume down |
+| `Shift+s` | Stop playback |
+| `q` / `Esc` | Quit kew |
+
+## Views
+
+Switch between the five main views using F-keys or Shift+Letter shortcuts.
+
+| Key | Alternate | View |
+|---|---|---|
+| `F2` | `Shift+z` | Playlist view — show or hide the current queue |
+| `F3` | `Shift+x` | Library view — browse your music library |
+| `F4` | `Shift+c` | Track view — now-playing details and lyrics |
+| `F5` | `Shift+v` | Search view — search and enqueue from within the player |
+| `F6` | `Shift+b` | Key bindings help — display a bindings reference inside kew |
+| `Tab` | — | Switch to the next view |
+| `Shift+Tab` | — | Switch to the previous view |
+| `PgDn` | — | Next page in current view |
+| `PgUp` | — | Previous page in current view |
+
+<Note>
+  On macOS and Android, F-keys are often captured by the system. The `Shift+letter` alternates (lowercase) work on all platforms.
+</Note>
+
+## Playback settings
+
+| Key | Action |
+|---|---|
+| `r` | Cycle repeat modes: repeat current song → repeat list → off |
+| `s` | Shuffle the playlist |
+| `a` | Seek backward (hold for larger seek; executes on release) |
+| `d` | Seek forward (hold for larger seek; executes on release) |
+
+## Playlist management
+
+| Key | Action |
+|---|---|
+| `f` | Move the selected song up in the playlist |
+| `g` | Move the selected song down in the playlist |
+| `Shift+g` / number + `Enter` | Jump to a specific song number |
+| `Backspace` | Clear the entire playlist |
+| `Delete` | Remove the selected entry from the playlist |
+| `x` | Save the current playlist as an M3U file in your music folder |
+| `.` | Add the currently playing song to `kew favorites.m3u` |
+| `o` | Sort the library |
+| Middle mouse button | Enqueue and immediately play the selected item |
+
+<Tip>
+  To jump to song 42, type `42` then press `Shift+g` or `Enter`. kew reads the number you type before the key.
+</Tip>
+
+## Display and appearance
+
+| Key | Action |
+|---|---|
+| `v` | Toggle the visualizer on or off |
+| `b` | Toggle album cover rendering between ASCII art and image |
+| `i` | Cycle color modes: 16-color ANSI → cover-derived → TrueColor theme |
+| `t` | Cycle through installed themes |
+| `c` | Cycle through Chroma ASCII visualizations (requires Chroma) |
+| `n` | Toggle desktop notifications |
+| `m` | Show full-page lyrics in track view (requires `.lrc`, SYLT, or Vorbis comments) |
+
+<Tip>
+  If colors or graphics look wrong, press `i` to cycle color modes or `b` to switch to ASCII covers. See the [visualizations guide](/customization/visualizations) for terminal compatibility notes.
+</Tip>
+
+## Library
+
+| Key | Action |
+|---|---|
+| `u` | Rescan and update the music library |
+
+## Custom bindings
+
+You can define your own key bindings in `kewrc`:
+
+```text
+bind = +, volUp, +5%
+```
+
+<Note>
+  If you have an older kew install, delete `kewrc` to regenerate it with the new binding syntax. kew will create a fresh default config on next launch.
+</Note>
+
+Config file locations:
+
+- **Linux:** `~/.config/kew/kewrc`
+- **macOS:** `~/Library/Preferences/kew/kewrc`
+
+Runtime state (settings changed inside the player) is tracked separately in `kewstaterc` in the same directory.

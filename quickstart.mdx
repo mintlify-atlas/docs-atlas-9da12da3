@@ -1,80 +1,115 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Set your music library path and start playing in under two minutes."
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Set your music library path">
+    Tell kew where your music lives. Run this once and kew remembers it:
 
-Get your documentation site running locally and make your first customization.
+    ```bash
+    kew path "/home/you/Music"
+    ```
 
-### Step 1: Set up your local environment
+    Replace the path with the actual location of your music folder. On Android/Termux, this is typically `~/storage/music`.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Tip>
+      kew works best when your library is organized as `artist/album/track`. For example:
 
-### Step 2: Deploy your changes
+      ```
+      Music/
+      ├── The Cure/
+      │   └── Greatest Hits/
+      │       ├── 01 - Boys Don't Cry.flac
+      │       └── 02 - A Forest.flac
+      └── Beethoven/
+          └── Moonlight Sonata/
+              └── moonlight_sonata.mp3
+      ```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+      This structure lets kew match on artist, album, or track names with a single search.
+    </Tip>
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Search and play">
+    Pass any part of a song, album, or artist name to kew. It finds the first match in your library and starts playing:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    kew cure great         # plays "The Cure - Greatest Hits"
+    kew moon               # plays "Moonlight Sonata"
+    kew beet               # plays everything under the "Beethoven" directory
+    ```
 
-### Step 3: Go live
+    You can also play specific paths directly:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash
+    kew play "/home/you/Music/The Cure/Greatest Hits"
+    kew play "/home/you/Music/moonlight_sonata.flac"
+    ```
+
+    To play your entire library shuffled:
+
+    ```bash
+    kew all                # plays up to 50,000 songs, shuffled
+    kew albums             # plays up to 2,000 albums in random order
+    ```
+  </Step>
+
+  <Step title="Navigate the UI">
+    kew opens a terminal UI with track view, playlist, library browser, and search. Use these keys to get around:
+
+    | Key | Action |
+    |-----|--------|
+    | `Space` or `p` | Play / pause |
+    | `←` / `→` or `h` / `l` | Previous / next track |
+    | `+` / `-` | Volume up / down |
+    | `F2` or `Shift+z` | Show / hide playlist |
+    | `F3` or `Shift+x` | Show / hide library view |
+    | `F4` or `Shift+c` | Show / hide track view |
+    | `F5` or `Shift+v` | Show / hide search |
+    | `Tab` | Cycle to next view |
+    | `r` | Cycle repeat mode |
+    | `s` | Shuffle playlist |
+    | `q` / `Esc` | Quit |
+
+    <Note>
+      On macOS and Android, function keys may not be available. Use the `Shift+letter` alternatives listed above.
+    </Note>
+  </Step>
+
+  <Step title="Explore the library">
+    Run kew with no arguments to open the interactive library browser:
+
+    ```bash
+    kew
+    ```
+
+    Navigate your folders with the arrow keys. Press `Enter` to enqueue a file or folder and start playing. Press `F5` or `Shift+v` to search within the library view.
+
+    Other useful commands to explore:
+
+    ```bash
+    kew dir <album>        # match a directory name specifically
+    kew song <title>       # match a song file specifically
+    kew list <playlist>    # load a saved .m3u playlist
+    kew .                  # load your kew favorites playlist
+    ```
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Command reference" icon="terminal" href="/usage/commands">
+    Every command, flag, and argument kew accepts.
+  </Card>
+  <Card title="Key bindings" icon="keyboard" href="/usage/key-bindings">
+    Full list of keyboard shortcuts for playback and navigation.
+  </Card>
+  <Card title="Configuration" icon="gear" href="/customization/configuration">
+    Customize kew behavior through the `kewrc` config file.
+  </Card>
+  <Card title="Themes" icon="palette" href="/customization/themes">
+    Choose from bundled themes or create your own.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
